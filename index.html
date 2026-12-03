@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purity UI Dashboard</title>
+
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- sidebar -->
+            <aside class="col-12 col-lg-2 sidebar p-3">
+                <h6 class="brand">
+                    <i class="bi bi-boxes"></i> PURITY UI DASHBOARD
+                </h6>
+
+                <hr>
+
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-house-door-fill"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-bar-chart-fill"></i> Tables
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-credit-card-fill"></i> Billing
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-wrench"></i> RTL
+                    </a>
+
+                    <h6 class="account-title mt-4">ACCOUNT PAGES</h6>
+
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-person-fill"></i> Profile
+                    </a>
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#signInModal">
+                        <i class="bi bi-file-earmark-fill"></i> Sign In
+                    </a>
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-rocket-takeoff-fill"></i> Sign Up
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- main -->
+            <main class="col-12 col-lg-10 p-3 p-md-4">
+
+                <!-- top nav -->
+                <header class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <small class="muted">Pages / Dashboard</small>
+                        <h6 class="mt-2 mb-0">Dashboard</h6>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="input-group search-box">
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="search" class="form-control" placeholder="Type here..." aria-label="Search">
+                        </div>
+
+                        <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#signInModal">
+                            <i class="bi bi-person-fill"></i> Sign In
+                        </button>
+
+                        <i class="bi bi-gear-fill"></i>
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+                </header>
+
+                <!-- top stat cards -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card p-3 h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="muted">Today's Money</small>
+                                    <h5 class="mb-0">$53,000 <small class="text-success">+55%</small></h5>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="bi bi-wallet-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card p-3 h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="muted">Today's Users</small>
+                                    <h5 class="mb-0">2,300 <small class="text-success">+5%</small></h5>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="bi bi-globe"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card p-3 h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="muted">New Clients</small>
+                                    <h5 class="mb-0">+3,052 <small class="text-danger">-14%</small></h5>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="bi bi-file-earmark-text-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card p-3 h-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="muted">Total Sales</small>
+                                    <h5 class="mb-0">$173,000 <small class="text-success">+8%</small></h5>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="bi bi-cart-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- charts switched and made equal width -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-12 col-md-6">
+                        <div class="card p-3 h-100">
+                            <h5>Sales overview</h5>
+                            <p class="muted">
+                                <span class="text-success">(+5) more</span> in 2021
+                            </p>
+
+                            <div class="sales-chart">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="card p-3 h-100">
+
+                            <div class="users-chart">
+                                <canvas id="usersChart"></canvas>
+                            </div>
+
+                            <h5 class="mt-3">Active Users</h5>
+                            <p class="muted">
+                                <span class="text-success">(+23)</span> than last week
+                            </p>
+
+                            <div class="row g-3">
+
+                                <div class="col-6 col-xl-3">
+                                    <small class="muted">
+                                        <i class="bi bi-wallet-fill mini-icon"></i> Users
+                                    </small>
+                                    <h6 class="mt-2">32,984</h6>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: 65%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-xl-3">
+                                    <small class="muted">
+                                        <i class="bi bi-rocket-fill mini-icon"></i> Clicks
+                                    </small>
+                                    <h6 class="mt-2">2,42m</h6>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: 85%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-xl-3">
+                                    <small class="muted">
+                                        <i class="bi bi-cart-fill mini-icon"></i> Sales
+                                    </small>
+                                    <h6 class="mt-2">2,400$</h6>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: 40%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-xl-3">
+                                    <small class="muted">
+                                        <i class="bi bi-wrench mini-icon"></i> Items
+                                    </small>
+                                    <h6 class="mt-2">320</h6>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: 60%"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- bottom -->
+                <div class="row g-3">
+
+                    <!-- projects table -->
+                    <div class="col-12 col-xl-8">
+                        <div class="card p-3 h-100">
+
+                            <div class="d-flex justify-content-between">
+                                <h5>Projects</h5>
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </div>
+
+                            <p class="muted">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                30 done this month
+                            </p>
+
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>COMPANIES</th>
+                                            <th>MEMBERS</th>
+                                            <th>BUDGET</th>
+                                            <th>COMPLETION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr>
+                                            <td><i class="bi bi-palette-fill text-purple"></i> Chakra Soft UI Version</td>
+                                            <td><i class="bi bi-people-fill"></i> 5</td>
+                                            <td>$14,000</td>
+                                            <td>
+                                                <span class="completion">60%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 60%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><i class="bi bi-triangle-fill text-primary"></i> Add Progress Track</td>
+                                            <td><i class="bi bi-people-fill"></i> 2</td>
+                                            <td>$3,000</td>
+                                            <td>
+                                                <span class="completion">10%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 10%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><i class="bi bi-slack text-info"></i> Fix Platform Errors</td>
+                                            <td><i class="bi bi-people-fill"></i> 2</td>
+                                            <td>Not set</td>
+                                            <td>
+                                                <span class="completion">100%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 100%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><i class="bi bi-spotify text-success"></i> Launch our Mobile App</td>
+                                            <td><i class="bi bi-people-fill"></i> 4</td>
+                                            <td>$32,000</td>
+                                            <td>
+                                                <span class="completion">100%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 100%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><i class="bi bi-diamond-fill text-primary"></i> Add the New Pricing Page</td>
+                                            <td><i class="bi bi-people-fill"></i> 5</td>
+                                            <td>$400</td>
+                                            <td>
+                                                <span class="completion">25%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 25%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td><i class="bi bi-linkedin text-danger"></i> Redesign New Online Shop</td>
+                                            <td><i class="bi bi-people-fill"></i> 2</td>
+                                            <td>$7,600</td>
+                                            <td>
+                                                <span class="completion">40%</span>
+                                                <div class="progress">
+                                                    <div class="progress-bar" style="width: 40%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- orders overview -->
+                    <div class="col-12 col-xl-4">
+                        <div class="card p-3 h-100">
+                            <h5>Orders overview</h5>
+                            <p class="muted">
+                                <span class="text-success">+30%</span> this month
+                            </p>
+
+                            <div class="order">
+                                <i class="bi bi-bell-fill completion"></i>
+                                <div>
+                                    <strong>$2400, Design changes</strong>
+                                    <small>22 DEC 7:20 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="order">
+                                <i class="bi bi-file-earmark-code-fill text-danger"></i>
+                                <div>
+                                    <strong>New order #4219423</strong>
+                                    <small>21 DEC 11:21 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="order">
+                                <i class="bi bi-cart-fill text-primary"></i>
+                                <div>
+                                    <strong>Server Payments for April</strong>
+                                    <small>21 DEC 9:28 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="order">
+                                <i class="bi bi-credit-card-fill text-warning"></i>
+                                <div>
+                                    <strong>New card added for order #3210145</strong>
+                                    <small>20 DEC 3:52 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="order">
+                                <i class="bi bi-box-seam-fill text-purple"></i>
+                                <div>
+                                    <strong>Unlock packages for Development</strong>
+                                    <small>19 DEC 11:35 PM</small>
+                                </div>
+                            </div>
+
+                            <div class="order">
+                                <i class="bi bi-palette-fill text-purple"></i>
+                                <div>
+                                    <strong>New order #9851258</strong>
+                                    <small>18 DEC 4:41 PM</small>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- bootstrap sign in modal -->
+    <div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signInTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signInTitle">Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <form id="signInForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="node_modules/chart.js/dist/chart.umd.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
